@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout · Rose Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body class="checkout-body">
+
+  <!-- HEADER mínimo -->
+  <header class="co-header">
+    <a href="index.html" class="co-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+        <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+      </svg>
+      Volver a la tienda
+    </a>
+    <a href="index.html" class="co-logo-link">
+      <img src="logo.svg" alt="Rose Boutique" class="co-logo">
+    </a>
+    <div style="width:140px"></div>
+  </header>
+
+  <!-- PÁGINA: CHECKOUT -->
+  <div id="pageCheckout" class="co-page">
+    <div class="co-layout">
+
+      <!-- ── COLUMNA IZQUIERDA: Formulario ── -->
+      <div class="co-form-col">
+
+        <!-- Paso 1: Datos personales -->
+        <div class="co-section">
+          <div class="co-step-label">
+            <span class="co-step-num">01</span>
+            <h2 class="co-step-title">Datos de contacto</h2>
+          </div>
+          <div class="co-grid-2">
+            <div class="co-field co-span2">
+              <label class="co-label">Nombre completo</label>
+              <input type="text" id="cNombre" class="co-input" placeholder="Ej. Ana García Reyes" autocomplete="name">
+              <span class="co-error" id="errNombre"></span>
+            </div>
+            <div class="co-field co-span2">
+              <label class="co-label">Correo electrónico</label>
+              <input type="email" id="cEmail" class="co-input" placeholder="tu@correo.com" autocomplete="email">
+              <span class="co-error" id="errEmail"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 2: Dirección -->
+        <div class="co-section">
+          <div class="co-step-label">
+            <span class="co-step-num">02</span>
+            <h2 class="co-step-title">Dirección de envío</h2>
+          </div>
+          <div class="co-grid-2">
+            <div class="co-field co-span2">
+              <label class="co-label">Calle y número</label>
+              <input type="text" id="cCalle" class="co-input" placeholder="Ej. Av. Insurgentes Sur 1234" autocomplete="street-address">
+              <span class="co-error" id="errCalle"></span>
+            </div>
+            <div class="co-field">
+              <label class="co-label">Ciudad</label>
+              <input type="text" id="cCiudad" class="co-input" placeholder="Ciudad de México" autocomplete="address-level2">
+              <span class="co-error" id="errCiudad"></span>
+            </div>
+            <div class="co-field">
+              <label class="co-label">Código postal</label>
+              <input type="text" id="cCP" class="co-input" placeholder="06600" maxlength="5" autocomplete="postal-code">
+              <span class="co-error" id="errCP"></span>
+            </div>
+            <div class="co-field co-span2">
+              <label class="co-label">Estado</label>
+              <select id="cEstado" class="co-input co-select" autocomplete="address-level1">
+                <option value="">Seleccionar estado</option>
+                <option>Ciudad de México</option><option>Jalisco</option>
+                <option>Nuevo León</option><option>Estado de México</option>
+                <option>Puebla</option><option>Querétaro</option>
+                <option>Guanajuato</option><option>Veracruz</option>
+                <option>Oaxaca</option><option>Otro</option>
+              </select>
+              <span class="co-error" id="errEstado"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 3: Pago -->
+        <div class="co-section">
+          <div class="co-step-label">
+            <span class="co-step-num">03</span>
+            <h2 class="co-step-title">Datos de pago</h2>
+          </div>
+
+          <div class="co-card-preview" id="cardPreview">
+            <div class="card-chip"></div>
+            <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+            <div class="card-bottom">
+              <div>
+                <div class="card-meta-label">Titular</div>
+                <div class="card-meta-val" id="cardNameDisplay">NOMBRE APELLIDO</div>
+              </div>
+              <div>
+                <div class="card-meta-label">Vence</div>
+                <div class="card-meta-val" id="cardExpDisplay">MM/AA</div>
+              </div>
+              <div class="card-brand" id="cardBrand">
+                <svg viewBox="0 0 38 24" width="38" height="24" fill="none">
+                  <rect width="38" height="24" rx="4" fill="rgba(255,255,255,0.15)"/>
+                  <circle cx="15" cy="12" r="7" fill="rgba(255,255,255,0.6)"/>
+                  <circle cx="23" cy="12" r="7" fill="rgba(255,255,255,0.3)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="co-grid-2">
+            <div class="co-field co-span2">
+              <label class="co-label">Número de tarjeta</label>
+              <div class="co-input-icon-wrap">
+                <input type="text" id="cTarjeta" class="co-input co-input-icon" placeholder="1234 5678 9012 3456"
+                  maxlength="19" inputmode="numeric" autocomplete="cc-number">
+                <svg class="co-input-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+                  <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+              </div>
+              <span class="co-error" id="errTarjeta"></span>
+            </div>
+            <div class="co-field co-span2">
+              <label class="co-label">Titular de la tarjeta</label>
+              <input type="text" id="cTitular" class="co-input" placeholder="Como aparece en la tarjeta"
+                autocomplete="cc-name" style="text-transform:uppercase">
+              <span class="co-error" id="errTitular"></span>
+            </div>
+            <div class="co-field">
+              <label class="co-label">Fecha de vencimiento</label>
+              <input type="text" id="cVence" class="co-input" placeholder="MM/AA"
+                maxlength="5" inputmode="numeric" autocomplete="cc-exp">
+              <span class="co-error" id="errVence"></span>
+            </div>
+            <div class="co-field">
+              <label class="co-label">CVV</label>
+              <div class="co-input-icon-wrap">
+                <input type="password" id="cCVV" class="co-input co-input-icon" placeholder="•••"
+                  maxlength="4" inputmode="numeric" autocomplete="cc-csc">
+                <svg class="co-input-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              <span class="co-error" id="errCVV"></span>
+            </div>
+          </div>
+
+          <div class="co-seguro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Pago 100% seguro · Datos cifrados
+          </div>
+        </div>
+
+        <!-- Botón pagar -->
+        <button id="btnPagar" class="btn-pagar">
+          <span id="btnPagarTexto">Confirmar pedido</span>
+          <span id="btnPagarLoader" class="btn-pagar-loader hidden">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </span>
+        </button>
+        <p class="co-terms">Al confirmar aceptas nuestras <a href="#">Políticas de compra</a> y <a href="#">Aviso de privacidad</a>.</p>
+
+      </div><!-- /form-col -->
+
+      <!-- ── COLUMNA DERECHA: Resumen ── -->
+      <aside class="co-summary">
+        <h3 class="co-summary-title">Tu pedido</h3>
+        <div id="summaryItems" class="co-summary-items"></div>
+        <div class="co-summary-divider"></div>
+        <div class="co-summary-row">
+          <span>Subtotal</span>
+          <span id="summarySubtotal">$0</span>
+        </div>
+        <div class="co-summary-row">
+          <span>Envío</span>
+          <span id="summaryEnvio" class="co-envio-gratis">Gratis</span>
+        </div>
+        <div class="co-summary-divider"></div>
+        <div class="co-summary-row co-summary-total">
+          <span>Total</span>
+          <span id="summaryTotal">$0 MXN</span>
+        </div>
+        <div class="co-badges">
+          <span class="co-badge">✦ Envío gratis</span>
+          <span class="co-badge">✦ Devolución 30 días</span>
+          <span class="co-badge">✦ Pago seguro</span>
+        </div>
+      </aside>
+
+    </div><!-- /layout -->
+  </div><!-- /pageCheckout -->
+
+  <!-- PÁGINA: CONFIRMACIÓN -->
+  <div id="pageConfirmacion" class="co-page hidden">
+    <div class="co-confirm">
+      <div class="confirm-icon-wrap">
+        <svg class="confirm-check" viewBox="0 0 52 52" fill="none">
+          <circle class="check-circle" cx="26" cy="26" r="25" stroke="#c9a96e" stroke-width="1.5" fill="none"/>
+          <path class="check-path" d="M14 26l8 8 16-16" stroke="#c9a96e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <p class="confirm-eyebrow">¡Pedido confirmado!</p>
+      <h2 class="confirm-titulo">Gracias por tu compra</h2>
+      <p class="confirm-sub" id="confirmSub">Te enviaremos los detalles a tu correo.</p>
+
+      <div class="confirm-order-box">
+        <div class="confirm-order-row">
+          <span>Número de pedido</span>
+          <span id="confirmFolio" class="confirm-folio">#RB-000000</span>
+        </div>
+        <div class="confirm-order-row">
+          <span>Fecha estimada de entrega</span>
+          <span id="confirmFecha"></span>
+        </div>
+        <div class="confirm-order-row">
+          <span>Total cobrado</span>
+          <span id="confirmMonto" class="confirm-monto"></span>
+        </div>
+      </div>
+
+      <div id="confirmItems" class="confirm-items"></div>
+
+      <a href="index.html" class="btn-primary confirm-btn">Seguir comprando</a>
+    </div>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

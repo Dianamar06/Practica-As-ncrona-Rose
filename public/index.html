@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rose Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-top">
+      <span class="header-tagline">Colección Primavera 2026</span>
+
+      <!-- LOGO SVG inline -->
+      <a href="#" class="logo-link">
+        <img src="logo.svg" alt="Rose Boutique" class="logo-img">
+      </a>
+
+      <div class="header-right">
+        <span class="header-tagline">Moda consciente &amp; atemporal</span>
+        <!-- BOTÓN CARRITO -->
+        <button id="btnCarrito" class="btn-carrito" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span id="carritoCount" class="carrito-count hidden">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+      <button class="nav-btn active" data-cat="Todos">Todos</button>
+      <button class="nav-btn" data-cat="Blusas">Blusas</button>
+      <button class="nav-btn" data-cat="Vestidos">Vestidos</button>
+      <button class="nav-btn" data-cat="Pantalones">Pantalones</button>
+      <button class="nav-btn" data-cat="Faldas">Faldas</button>
+      <button class="nav-btn" data-cat="Sweaters">Sweaters</button>
+      <button class="nav-btn" data-cat="Conjuntos">Conjuntos</button>
+      <button class="nav-btn" data-cat="Tops">Tops</button>
+      <button class="nav-btn" data-cat="Abrigos">Abrigos</button>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       CARRITO DRAWER (panel lateral)
+  ══════════════════════════════════════ -->
+  <div id="carritoOverlay" class="carrito-overlay hidden"></div>
+  <aside id="carritoDrawer" class="carrito-drawer">
+    <div class="carrito-header">
+      <h2 class="carrito-titulo">Mi Selección</h2>
+      <button id="btnCerrarCarrito" class="carrito-cerrar">✕</button>
+    </div>
+
+    <div id="carritoItems" class="carrito-items">
+      <!-- items dinámicos -->
+    </div>
+
+    <div id="carritoVacio" class="carrito-vacio">
+      <span class="carrito-vacio-icon">✦</span>
+      <p>Tu selección está vacía</p>
+      <small>Agrega prendas desde la colección</small>
+    </div>
+
+    <div class="carrito-footer" id="carritoFooter">
+      <div class="carrito-subtotal">
+        <span>Subtotal</span>
+        <span id="carritoTotal">$0 MXN</span>
+      </div>
+      <button class="btn-primary carrito-checkout" id="btnCheckout">Proceder al pago</button>
+      <button id="btnVaciar" class="btn-vaciar">Vaciar selección</button>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-sub">Nueva colección</p>
+      <h2 class="hero-title">Elegancia<br><em>sin esfuerzo</em></h2>
+      <p class="hero-desc">Piezas atemporales diseñadas para la mujer moderna</p>
+      <button id="btnCargar" class="btn-primary">Ver colección</button>
+    </div>
+    <div class="hero-decoration">
+      <div class="circle-deco c1"></div>
+      <div class="circle-deco c2"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       BUSCADOR
+  ══════════════════════════════════════ -->
+  <section class="search-section" id="catalogo">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="buscador" class="search-input" placeholder="Buscar piezas...">
+    </div>
+    <div id="contador" class="contador"></div>
+  </section>
+
+  <!-- MENSAJE DE ESTADO -->
+  <div id="mensaje" class="mensaje"></div>
+
+  <!-- LOADING SKELETON -->
+  <div id="loading" class="loading-grid hidden">
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+  </div>
+
+  <!-- GRID DE PRODUCTOS -->
+  <main id="listaProductos" class="productos-grid"></main>
+
+  <!-- SIN RESULTADOS -->
+  <div id="sinResultados" class="sin-resultados hidden">
+    <span class="sin-icon">✦</span>
+    <p>No encontramos piezas con ese criterio</p>
+    <small>Intenta con otra búsqueda o categoría</small>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       FORMULARIO AGREGAR
+  ══════════════════════════════════════ -->
+  <section class="form-section">
+    <div class="form-header">
+      <h2 class="form-title">Agregar nueva pieza</h2>
+      <p class="form-sub">Añade un nuevo artículo a la colección</p>
+    </div>
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Nombre de la pieza</label>
+          <input type="text" id="fNombre" class="form-input" placeholder="ej. Blusa de seda marfil">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Precio (MXN)</label>
+          <input type="number" id="fPrecio" class="form-input" placeholder="ej. 750">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Categoría</label>
+          <select id="fCategoria" class="form-input form-select">
+            <option value="">Seleccionar categoría</option>
+            <option>Blusas</option><option>Vestidos</option><option>Pantalones</option>
+            <option>Faldas</option><option>Sweaters</option><option>Conjuntos</option>
+            <option>Tops</option><option>Abrigos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">URL de imagen <span class="form-optional">(opcional)</span></label>
+          <input type="url" id="fImagen" class="form-input" placeholder="https://...">
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Descripción</label>
+          <input type="text" id="fDescripcion" class="form-input" placeholder="Breve descripción de la pieza">
+        </div>
+      </div>
+      <button id="btnAgregar" class="btn-primary">✦ Agregar a la colección</button>
+      <div id="mensajeForm" class="mensaje-form"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img src="logo.svg" alt="Rose Boutique" class="footer-logo-img">
+    <p class="footer-copy">© 2026 · Moda consciente &amp; atemporal</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

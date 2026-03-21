@@ -12,8 +12,19 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dinamicos.css">
 </head>
 <body>
+
+  <!-- Barra de progreso scroll -->
+  <div class="scroll-progress"></div>
+
+  <!-- Cursor personalizado (eventos del mouse) -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Botón volver arriba -->
+  <button class="btn-top" aria-label="Volver arriba">↑</button>
 
   <!-- ══════════════════════════════════════
        HEADER
@@ -89,8 +100,8 @@
   ══════════════════════════════════════ -->
   <section class="hero">
     <div class="hero-content">
-      <p class="hero-sub">Nueva colección</p>
-      <h2 class="hero-title">Elegancia<br><em>sin esfuerzo</em></h2>
+      <p class="hero-sub scroll-reveal" data-delay="0">Nueva colección</p>
+      <h2 class="hero-title scroll-reveal" data-delay="100">Elegancia<br><em>sin esfuerzo</em></h2>
       <p class="hero-desc">Piezas atemporales diseñadas para la mujer moderna</p>
       <button id="btnCargar" class="btn-primary">Ver colección</button>
     </div>
@@ -134,11 +145,180 @@
     <small>Intenta con otra búsqueda o categoría</small>
   </div>
 
+
+  <!-- ══════════════════════════════════════
+       CARRUSEL DE IMÁGENES (Transiciones)
+  ══════════════════════════════════════ -->
+  <section class="carrusel-section scroll-reveal">
+    <p class="carrusel-label">Inspiración · Primavera 2026</p>
+    <h2 class="carrusel-titulo">Nuestra Colección</h2>
+    <div class="carrusel-wrap">
+      <div class="carrusel-track">
+
+        <div class="carrusel-slide">
+          <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=900&q=80" alt="Vestido Midi">
+          <div class="carrusel-caption">
+            <h3>Vestido Midi Crema</h3>
+            <p>Elegancia sin esfuerzo · $1,150 MXN</p>
+          </div>
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=900&q=80" alt="Falda Satén">
+          <div class="carrusel-caption">
+            <h3>Falda Satén Rosa</h3>
+            <p>Fluida y atemporal · $650 MXN</p>
+          </div>
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=900&q=80" alt="Trench Coat">
+          <div class="carrusel-caption">
+            <h3>Trench Coat Camel</h3>
+            <p>Clásico reinventado · $2,100 MXN</p>
+          </div>
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=900&q=80" alt="Cardigan">
+          <div class="carrusel-caption">
+            <h3>Cardigan Beige</h3>
+            <p>Suavidad y confort · $720 MXN</p>
+          </div>
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="https://images.unsplash.com/photo-1551803091-e20673f15770?w=900&q=80" alt="Conjunto Lino">
+          <div class="carrusel-caption">
+            <h3>Conjunto Lino Nude</h3>
+            <p>Pieza favorita del verano · $1,380 MXN</p>
+          </div>
+        </div>
+
+        <!-- Botones flechas -->
+        <button class="carrusel-btn carrusel-prev" aria-label="Anterior">‹</button>
+        <button class="carrusel-btn carrusel-next" aria-label="Siguiente">›</button>
+      </div>
+
+      <!-- Puntos indicadores -->
+      <div class="carrusel-dots">
+        <button class="carrusel-dot" aria-label="Slide 1"></button>
+        <button class="carrusel-dot" aria-label="Slide 2"></button>
+        <button class="carrusel-dot" aria-label="Slide 3"></button>
+        <button class="carrusel-dot" aria-label="Slide 4"></button>
+        <button class="carrusel-dot" aria-label="Slide 5"></button>
+      </div>
+    </div>
+
+    <!-- Barra de progreso autoplay -->
+    <div class="carrusel-progress-bar">
+      <div class="carrusel-progress-fill"></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       FAQ — Mostrar / Ocultar (Acordeón)
+  ══════════════════════════════════════ -->
+  <section class="faq-section">
+    <div class="faq-header scroll-reveal">
+      <p class="faq-eyebrow">Preguntas frecuentes</p>
+      <h2 class="faq-titulo">¿Tienes dudas?</h2>
+    </div>
+    <div class="faq-lista">
+
+      <div class="faq-item scroll-reveal" data-delay="0">
+        <button class="faq-pregunta">
+          ¿Cuánto tiempo tarda el envío?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-respuesta">
+          <p>Los envíos estándar se realizan en 5 a 7 días hábiles a toda la república mexicana. Para Ciudad de México y área metropolitana contamos con envío express de 24-48 horas. Todos los pedidos incluyen número de rastreo.</p>
+        </div>
+      </div>
+
+      <div class="faq-item scroll-reveal" data-delay="80">
+        <button class="faq-pregunta">
+          ¿Puedo hacer devoluciones o cambios?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-respuesta">
+          <p>Sí, aceptamos devoluciones y cambios dentro de los primeros 30 días naturales después de recibir tu pedido. La prenda debe estar en perfectas condiciones, sin uso y con todas sus etiquetas. El costo de envío de devolución corre por cuenta del cliente.</p>
+        </div>
+      </div>
+
+      <div class="faq-item scroll-reveal" data-delay="160">
+        <button class="faq-pregunta">
+          ¿Los precios incluyen IVA?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-respuesta">
+          <p>Todos los precios mostrados en Rose Boutique incluyen IVA (16%). No habrá cargos adicionales al momento del pago más allá del precio indicado en cada prenda. El envío es gratuito en todos los pedidos.</p>
+        </div>
+      </div>
+
+      <div class="faq-item scroll-reveal" data-delay="240">
+        <button class="faq-pregunta">
+          ¿Cómo sé qué talla me queda?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-respuesta">
+          <p>Cada prenda incluye una guía de tallas detallada con medidas en centímetros. Recomendamos medir busto, cintura y cadera antes de elegir. Si estás entre dos tallas, generalmente recomendamos elegir la talla mayor para mayor comodidad.</p>
+        </div>
+      </div>
+
+      <div class="faq-item scroll-reveal" data-delay="320">
+        <button class="faq-pregunta">
+          ¿Cómo cuido mis prendas de lino y seda?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-respuesta">
+          <p>Las prendas de lino se recomienda lavar a mano o en ciclo delicado con agua fría. Las de seda deben lavarse a mano con detergente neutro o llevarse al tintorería. Evita la secadora y plancha a temperatura baja con un paño húmedo entre la plancha y la tela.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       EVENTOS DEL MOUSE — Parallax + Ripple
+  ══════════════════════════════════════ -->
+  <section class="mouse-section">
+    <div class="mouse-bg mouse-bg-1"></div>
+    <div class="mouse-bg mouse-bg-2"></div>
+    <p class="hero-sub scroll-reveal" style="margin-bottom:8px">¿Por qué elegirnos?</p>
+    <h2 class="mouse-titulo scroll-reveal" data-delay="100">Rose Boutique</h2>
+    <p class="mouse-sub scroll-reveal" data-delay="200">Pasa el mouse sobre cada tarjeta · haz clic para el efecto ripple</p>
+    <div class="mouse-cards">
+      <div class="mouse-card scroll-reveal" data-delay="0">
+        <span class="mouse-card-icon">✦</span>
+        <h4>Diseño atemporal</h4>
+        <p>Piezas que trascienden tendencias y se adaptan a tu estilo</p>
+      </div>
+      <div class="mouse-card scroll-reveal" data-delay="100">
+        <span class="mouse-card-icon">🌿</span>
+        <h4>Materiales naturales</h4>
+        <p>Lino, seda y algodón de fuentes responsables</p>
+      </div>
+      <div class="mouse-card scroll-reveal" data-delay="200">
+        <span class="mouse-card-icon">✈</span>
+        <h4>Envío gratuito</h4>
+        <p>En todos tus pedidos, sin monto mínimo</p>
+      </div>
+      <div class="mouse-card scroll-reveal" data-delay="300">
+        <span class="mouse-card-icon">♡</span>
+        <h4>30 días de cambio</h4>
+        <p>Compra con confianza, sin preocupaciones</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════════════════════════════════
        FORMULARIO AGREGAR
   ══════════════════════════════════════ -->
   <section class="form-section">
-    <div class="form-header">
+    <div class="form-header scroll-reveal">
       <h2 class="form-title">Agregar nueva pieza</h2>
       <p class="form-sub">Añade un nuevo artículo a la colección</p>
     </div>
@@ -182,5 +362,6 @@
   </footer>
 
   <script src="app.js"></script>
+  <script src="dinamicos.js"></script>
 </body>
 </html>

@@ -1,0 +1,476 @@
+/* ═══════════════════════════════════════════════════════
+   ROSE BOUTIQUE — dinamicos.css
+   Animaciones y Transiciones: scroll · mouse · carrusel · mostrar/ocultar
+   Paleta: Rosa palo · Crema · Nude · Dorado
+═══════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════
+   1. SCROLL REVEAL
+   Elementos que aparecen al hacer scroll
+══════════════════════════════ */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(.25,.8,.25,1),
+              transform 0.7s cubic-bezier(.25,.8,.25,1);
+}
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.scroll-reveal.from-left {
+  transform: translateX(-40px);
+}
+.scroll-reveal.from-left.visible {
+  transform: translateX(0);
+}
+.scroll-reveal.from-right {
+  transform: translateX(40px);
+}
+.scroll-reveal.from-right.visible {
+  transform: translateX(0);
+}
+
+/* Barra de progreso de scroll */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(to right, var(--rose), var(--gold), var(--nude-dark));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* Botón volver arriba */
+.btn-top {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  width: 46px; height: 46px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-light);
+  box-shadow: 0 4px 16px rgba(180,130,110,0.18);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s, background 0.2s, color 0.2s;
+  z-index: 500;
+  font-size: 1.1rem;
+}
+.btn-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.btn-top:hover {
+  background: var(--rose-pale);
+  color: var(--nude-dark);
+  border-color: var(--rose-deep);
+}
+
+/* ══════════════════════════════
+   2. CARRUSEL DE IMÁGENES
+   Fade + flechas + puntos + autoplay
+══════════════════════════════ */
+.carrusel-section {
+  padding: 64px 0;
+  background: var(--text);
+  overflow: hidden;
+  position: relative;
+}
+.carrusel-label {
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.carrusel-titulo {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--white);
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 0.06em;
+}
+
+.carrusel-wrap {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.carrusel-track {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* Slide individual */
+.carrusel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(.4,0,.2,1);
+  pointer-events: none;
+}
+.carrusel-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.carrusel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Overlay degradado en cada slide */
+.carrusel-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(58,46,42,0.7) 0%, transparent 55%);
+}
+.carrusel-caption {
+  position: absolute;
+  bottom: 28px; left: 28px; right: 28px;
+  z-index: 2;
+  color: var(--white);
+}
+.carrusel-caption h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+}
+.carrusel-caption p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.1em;
+}
+
+/* Flechas */
+.carrusel-btn {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  color: var(--white);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  transition: background 0.25s, transform 0.25s;
+  z-index: 10;
+  font-size: 1.1rem;
+}
+.carrusel-btn:hover {
+  background: rgba(232,196,184,0.3);
+  transform: translateY(-50%) scale(1.08);
+}
+.carrusel-prev { left: 8px; }
+.carrusel-next { right: 8px; }
+
+/* Puntos indicadores */
+.carrusel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.carrusel-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  padding: 0;
+}
+.carrusel-dot.active {
+  background: var(--rose);
+  transform: scale(1.35);
+}
+
+/* Barra de autoplay */
+.carrusel-progress-bar {
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  margin-top: 16px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.carrusel-progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--rose), var(--gold));
+  width: 0%;
+  transition: width linear;
+  border-radius: 2px;
+}
+
+/* ══════════════════════════════
+   3. MOSTRAR / OCULTAR
+   Sección FAQ con acordeón
+══════════════════════════════ */
+.faq-section {
+  padding: 64px 60px;
+  background: var(--rose-pale);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.faq-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.faq-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.faq-titulo {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+.faq-lista {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.3s;
+}
+.faq-item:hover { box-shadow: 0 6px 24px rgba(180,130,110,0.15); }
+.faq-item.open { border-color: var(--rose-deep); }
+
+.faq-pregunta {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  transition: background 0.2s;
+}
+.faq-pregunta:hover { background: var(--rose-pale); }
+.faq-icon {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  color: var(--nude-dark);
+  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), background 0.2s;
+}
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+  background: var(--rose-pale);
+  border-color: var(--rose-deep);
+}
+
+/* Respuesta con animación de altura */
+.faq-respuesta {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(.25,.8,.25,1),
+              padding 0.3s ease;
+  padding: 0 22px;
+}
+.faq-item.open .faq-respuesta {
+  max-height: 300px;
+  padding: 0 22px 18px;
+}
+.faq-respuesta p {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+/* ══════════════════════════════
+   4. EVENTOS DEL MOUSE
+   Cursor personalizado + efecto parallax + ripple
+══════════════════════════════ */
+
+/* Cursor personalizado */
+.cursor-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--rose-deep);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, opacity 0.3s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1.5px solid var(--rose);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s,
+              left 0.08s linear, top 0.08s linear;
+  opacity: 0.7;
+}
+.cursor-ring.hover {
+  width: 52px; height: 52px;
+  border-color: var(--gold);
+  opacity: 1;
+}
+body { cursor: none; }
+a, button, input, select, textarea, [role="button"] { cursor: none; }
+
+/* Sección de efecto parallax en mouse */
+.mouse-section {
+  padding: 80px 60px;
+  background: var(--cream);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+}
+.mouse-bg {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.18;
+  transition: transform 0.1s linear;
+  background: radial-gradient(circle, var(--rose) 0%, transparent 70%);
+}
+.mouse-bg-1 { width: 400px; height: 400px; top: -100px; left: -100px; }
+.mouse-bg-2 { width: 300px; height: 300px; bottom: -80px; right: 10%; background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%); }
+
+.mouse-titulo {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 10px;
+  position: relative; z-index: 1;
+}
+.mouse-sub {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 44px;
+  position: relative; z-index: 1;
+}
+.mouse-cards {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.mouse-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  width: 200px;
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(.25,.8,.25,1),
+              box-shadow 0.3s, border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.mouse-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 48px rgba(180,130,110,0.22);
+  border-color: var(--rose-deep);
+}
+/* Ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(232,196,184,0.45);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+.mouse-card-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  display: block;
+}
+.mouse-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.mouse-card p {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════
+   ANIMACIONES GLOBALES DE ENTRADA
+   (aplicadas por JS al cargar)
+══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .carrusel-section { padding: 40px 0; }
+  .carrusel-wrap { padding: 0 44px; }
+  .carrusel-track { height: 320px; }
+  .faq-section { padding: 40px 20px; }
+  .mouse-section { padding: 48px 20px; }
+  .mouse-cards { gap: 14px; }
+  .mouse-card { width: 160px; padding: 22px 16px; }
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+  a, button, input, select, textarea { cursor: auto; }
+}
